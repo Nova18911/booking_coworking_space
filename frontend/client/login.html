@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход — Коворкинг</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="page page--center">
+    <section class="card card--auth">
+      <h1>Вход</h1>
+      <form action="catalog.html" method="get">
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" placeholder="Введите ваш email" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Пароль</label>
+          <input class="input" type="password" id="password" name="password" placeholder="Введите ваш пароль" required autocomplete="current-password">
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Вход</button>
+      </form>
+      <p class="form-links">
+        <a href="#">Забыли пароль?</a><br>
+        <a href="register.html">Зарегистрироваться</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>

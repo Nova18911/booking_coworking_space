@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход для сотрудников — Коворкинг</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="page page--center">
+    <section class="card card--auth">
+      <h1>Вход для сотрудников</h1>
+      <!-- Блок показывается, когда логин или пароль введены неверно (убрать атрибут hidden) -->
+      <div class="alert alert--error" role="alert" hidden>Неверный логин или пароль</div>
+      <form action="bookings.html" method="get">
+        <div class="field">
+          <label class="label" for="login">Логин (email)</label>
+          <input class="input" type="email" id="login" name="login" placeholder="admin@example.com" required autocomplete="username">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Пароль</label>
+          <input class="input" type="password" id="password" name="password" placeholder="Введите пароль" required autocomplete="current-password">
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Войти</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирование — Коворкинг</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="catalog.html">Коворкинг</a>
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="catalog.html">Каталог</a>
+        <a class="nav__link" href="my-bookings.html">Мои бронирования</a>
+      </nav>
+      <div class="header__user"><span>Иван Иванов</span><a href="login.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <main class="container page" style="max-width: 520px;">
+    <p><a href="catalog.html">← Назад в каталог</a></p>
+
+    <form class="card" action="my-bookings.html" method="get">
+      <h1 class="card__title">Бронирование: Переговорная №1</h1>
+      <p class="text-muted">Вместимость 6 чел., проектор, доска</p>
+
+      <div class="field">
+        <label class="label" for="date">Дата</label>
+        <input class="input" type="date" id="date" name="date" value="2026-12-22" required>
+      </div>
+
+      <div class="card" style="padding: 12px 16px; margin-bottom: 14px;">
+        <p class="label mb-0">Занятые интервалы</p>
+        <ul class="slots">
+          <li>09:00 – 10:30</li>
+          <li>11:00 – 12:30</li>
+          <li>14:00 – 15:30</li>
+          <li>16:00 – 17:30</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="start">Начало</label>
+          <input class="input" type="time" id="start" name="start" step="1800" min="08:00" max="22:00" value="10:30" required>
+        </div>
+        <div class="field">
+          <label class="label" for="end">Окончание</label>
+          <input class="input" type="time" id="end" name="end" step="1800" min="08:00" max="22:00" value="11:00" required>
+        </div>
+      </div>
+      <p class="hint">Минимальный интервал — 30 минут, бронировать можно на 30 дней вперёд.</p>
+
+      <fieldset style="border: 0; padding: 0; margin: 14px 0;">
+        <legend class="label" style="padding: 0; margin-bottom: 8px;">Дополнительные услуги</legend>
+        <label class="check"><input type="checkbox" name="service" value="projector"><span>Проектор</span><span class="check__price">+ 300 ₽</span></label>
+        <label class="check"><input type="checkbox" name="service" value="catering"><span>Кейтеринг</span><span class="check__price">+ 500 ₽</span></label>
+      </fieldset>
+
+      <hr>
+      <p class="total"><span>Итого:</span><span>250 ₽</span></p>
+      <p class="text-muted">Остаток абонемента: 12 ч → 11,5 ч</p>
+
+      <button class="btn btn--primary btn--block" type="submit">Забронировать</button>
+    </form>
+  </main>
+</body>
+</html>

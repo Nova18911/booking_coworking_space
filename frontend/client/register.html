@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Коворкинг</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <main class="page page--center">
+    <section class="card card--auth">
+      <h1>Регистрация</h1>
+      <form action="login.html" method="get">
+        <div class="field">
+          <label class="label" for="fio">ФИО</label>
+          <input class="input" type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="label" for="email">Email</label>
+          <input class="input" type="email" id="email" name="email" placeholder="ivanov@example.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="label" for="phone">Телефон</label>
+          <input class="input" type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Пароль</label>
+          <input class="input" type="password" id="password" name="password" minlength="8" placeholder="Не менее 8 символов" required autocomplete="new-password">
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="consent" name="consent" required>
+          <span>Я даю согласие на обработку персональных данных</span>
+        </label>
+
+        <button class="btn btn--primary btn--block" type="submit">Зарегистрироваться</button>
+      </form>
+      <p class="form-links"><a href="login.html">Уже есть аккаунт? Войти</a></p>
+    </section>
+  </main>
+</body>
+</html>

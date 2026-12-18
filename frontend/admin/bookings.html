@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронирования — Коворкинг Админ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container container--wide header__inner">
+      <a class="brand" href="bookings.html">Коворкинг Админ</a>
+      <nav class="nav">
+        <a class="nav__link nav__link--active" href="bookings.html">Бронирования</a>
+        <a class="nav__link" href="spaces.html">Пространства и тарифы</a>
+      </nav>
+      <div class="header__user"><span>Администратор</span><a href="login.html">Выйти</a></div>
+    </div>
+  </header>
+
+  <main class="container container--wide page">
+    <div class="row row--between mb-0" style="margin-bottom: 16px;">
+      <h1 class="mb-0">Бронирования</h1>
+      <a class="btn btn--primary" href="#new-booking">+ Новая бронь</a>
+    </div>
+
+    <form class="filters" action="bookings.html" method="get">
+      <div class="field">
+        <label class="label" for="f-status">Статус</label>
+        <select class="select" id="f-status" name="status">
+          <option value="">Все</option>
+          <option>Ожидает подтверждения</option>
+          <option>Подтверждено</option>
+          <option>Отклонено</option>
+          <option>Отменено</option>
+          <option>Завершено</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="f-date">Дата</label>
+        <input class="input" type="date" id="f-date" name="date">
+      </div>
+      <div class="field">
+        <label class="label" for="f-space">Пространство</label>
+        <select class="select" id="f-space" name="space">
+          <option value="">Все</option>
+          <option>Переговорная А</option>
+          <option>Переговорная Б</option>
+          <option>Офисное место 12</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label" for="f-client">Клиент</label>
+        <input class="input" type="search" id="f-client" name="client" placeholder="ФИО или телефон">
+      </div>
+      <button class="btn btn--primary" type="submit">Найти</button>
+    </form>
+
+    <div class="layout-side">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Клиент</th><th>Пространство</th><th>Дата / время</th><th>Статус</th><th>Действия</th></tr>
+          </thead>
+          <tbody>
+            <tr class="is-selected">
+              <td>Иванов Иван Иванович<span class="table__sub">ivanov@example.com</span></td>
+              <td>Переговорная А</td>
+              <td>24.12.2026<span class="table__sub">10:00 – 12:00</span></td>
+              <td><span class="badge badge--pending">Ожидает подтверждения</span></td>
+              <td><a class="btn btn--sm" href="#">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Петрова Анна Сергеевна<span class="table__sub">petrova@example.com</span></td>
+              <td>Офисное место 12</td>
+              <td>24.12.2026<span class="table__sub">14:00 – 18:00</span></td>
+              <td><span class="badge badge--confirmed">Подтверждено</span></td>
+              <td><a class="btn btn--sm" href="#">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Сидоров Дмитрий Алексеевич<span class="table__sub">sidorov@example.com</span></td>
+              <td>Переговорная Б</td>
+              <td>25.12.2026<span class="table__sub">09:00 – 11:00</span></td>
+              <td><span class="badge badge--confirmed">Подтверждено</span></td>
+              <td><a class="btn btn--sm" href="#">Открыть</a></td>
+            </tr>
+            <tr>
+              <td>Кузнецова Мария Владимировна<span class="table__sub">kuznetsova@example.com</span></td>
+              <td>Офисное место 07</td>
+              <td>25.12.2026<span class="table__sub">13:00 – 17:00</span></td>
+              <td><span class="badge badge--rejected">Отклонено</span></td>
+              <td><a class="btn btn--sm" href="#">Открыть</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Панель деталей выбранной брони -->
+      <aside class="side">
+        <h2 class="side__title">Бронирование #1024</h2>
+        <dl>
+          <dt>Клиент</dt>
+          <dd>Иванов Иван Иванович<br><span class="text-muted">ivanov@example.com</span></dd>
+          <dt>Пространство</dt>
+          <dd>Переговорная А</dd>
+          <dt>Дата / время</dt>
+          <dd>24.12.2026, 10:00 – 12:00</dd>
+          <dt>Статус</dt>
+          <dd><span class="badge badge--pending">Ожидает подтверждения</span></dd>
+          <dt>Стоимость</dt>
+          <dd>1 200 ₽</dd>
+          <dt>Оплата</dt>
+          <dd>Не оплачено</dd>
+        </dl>
+        <div class="side__actions">
+          <a class="btn btn--primary" href="#payment">Подтвердить</a>
+          <a class="btn" href="#">Отклонить</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Окно внесения оплаты и подтверждения брони -->
+  <div class="modal" id="payment">
+    <form class="modal__box" action="bookings.html" method="get">
+      <div class="modal__head">
+        <h2>Подтверждение оплаты</h2>
+        <a class="modal__close" href="#" aria-label="Закрыть">×</a>
+      </div>
+      <div class="summary-box">
+        <p><strong>Бронирование #1024</strong> · Переговорная А</p>
+        <p>24.12.2026, 10:00 – 12:00</p>
+        <p>К оплате: <strong>1 200 ₽</strong></p>
+      </div>
+      <div class="field">
+        <label class="label" for="pay-sum">Сумма, ₽</label>
+        <input class="input" type="number" id="pay-sum" name="sum" min="0" step="1" value="1200" required>
+        <span class="hint">Если сумма меньше стоимости, бронь можно отметить как «оплачена частично».</span>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="label" for="pay-date">Дата оплаты</label>
+          <input class="input" type="date" id="pay-date" name="pay_date" value="2026-12-22" required>
+        </div>
+        <div class="field">
+          <label class="label" for="pay-method">Способ оплаты</label>
+          <select class="select" id="pay-method" name="method">
+            <option>Наличные</option>
+            <option>Карта на месте</option>
+            <option>Перевод</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <a class="btn" href="#">Отмена</a>
+        <button class="btn btn--primary" type="submit">Подтвердить оплату</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Окно оформления брони от имени клиента -->
+  <div class="modal" id="new-booking">
+    <form class="modal__box" action="bookings.html" method="get">
+      <div class="modal__head">
+        <h2>Новая бронь</h2>
+        <a class="modal__close" href="#" aria-label="Закрыть">×</a>
+      </div>
+
+      <div class="field">
+        <label class="label" for="nb-client">Клиент</label>
+        <input class="input" type="search" id="nb-client" name="client" placeholder="Поиск по ФИО или телефону">
+      </div>
+      <details class="details">
+        <summary>Создать нового клиента</summary>
+        <div class="field">
+          <label class="label" for="nc-fio">ФИО</label>
+          <input class="input" type="text" id="nc-fio" name="new_fio">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="label" for="nc-phone">Телефон</label>
+            <input class="input" type="tel" id="nc-phone" name="new_phone">
+          </div>
+          <div class="field">
+            <label class="label" for="nc-email">Email</label>
+            <input class="input" type="email" id="nc-email" name="new_email">
+          </div>
+        </div>
+      </details>
+
+      <div class="field">
+        <label class="label" for="nb-space">Пространство</label>
+        <select class="select" id="nb-space" name="space" required>
+          <option>Переговорная А</option>
+          <option>Переговорная Б</option>
+          <option>Офисное место 12</option>
+        </select>
+      </div>
+      <div class="grid-3">
+        <div class="field">
+          <label class="label" for="nb-date">Дата</label>
+          <input class="input" type="date" id="nb-date" name="date" required>
+        </div>
+        <div class="field">
+          <label class="label" for="nb-start">Начало</label>
+          <input class="input" type="time" id="nb-start" name="start" step="1800" min="08:00" max="22:00" required>
+        </div>
+        <div class="field">
+          <label class="label" for="nb-end">Окончание</label>
+          <input class="input" type="time" id="nb-end" name="end" step="1800" min="08:00" max="22:00" required>
+        </div>
+      </div>
+
+      <p class="total"><span>Стоимость:</span><span>1 200 ₽</span></p>
+      <div class="modal__foot">
+        <a class="btn" href="#">Отмена</a>
+        <button class="btn btn--primary" type="submit">Создать бронь</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
