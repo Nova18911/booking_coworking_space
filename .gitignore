@@ -1,20 +1,15 @@
-# Окружение и секреты
 venv/
 .venv/
 .env
 backend/.env
 
-# Python
 __pycache__/
 *.pyc
 
-# IDE
 .idea/
 .vscode/
 
-# Временные файлы Word
 ~$*
 *.dotm
 
-# Прочее
 db.sqlite3
