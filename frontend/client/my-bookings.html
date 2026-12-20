@@ -14,21 +14,22 @@
         <a class="nav__link" href="catalog.html">Каталог</a>
         <a class="nav__link nav__link--active" href="my-bookings.html">Мои бронирования</a>
       </nav>
-      <div class="header__user"><span>Иван Иванов</span><a href="login.html">Выйти</a></div>
+      <div class="header__user"><span data-user-name></span><a href="#" data-logout>Выйти</a></div>
     </div>
   </header>
 
   <main class="container container--wide page">
     <h1>Мои бронирования</h1>
+    <div id="message"></div>
 
     <section class="card balance">
       <div>
         <div class="text-muted">Остаток абонемента</div>
-        <div class="balance__value">12 ч 00 мин</div>
+        <div class="balance__value" id="balance-value">—</div>
       </div>
       <div>
         <div class="text-muted">Действует до</div>
-        <div class="balance__value">31.12.2026</div>
+        <div class="balance__value" id="balance-until">—</div>
       </div>
     </section>
 
@@ -43,39 +44,10 @@
             <th></th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td>Переговорная №1</td>
-            <td>22.12.2026</td>
-            <td>10:30 – 11:00</td>
-            <td><span class="badge badge--pending">Ожидает подтверждения</span></td>
-            <td><a class="btn btn--sm" href="#cancel">Отменить</a></td>
-          </tr>
-          <tr>
-            <td>Рабочее место №12</td>
-            <td>23.12.2026</td>
-            <td>09:00 – 18:00</td>
-            <td><span class="badge badge--confirmed">Подтверждено</span></td>
-            <td><a class="btn btn--sm" href="#cancel">Отменить</a></td>
-          </tr>
-          <tr>
-            <td>Переговорная №2</td>
-            <td>10.12.2026</td>
-            <td>14:00 – 16:00</td>
-            <td><span class="badge badge--done">Завершено</span></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td>Кабинет №3</td>
-            <td>05.12.2026</td>
-            <td>11:00 – 13:00</td>
-            <td><span class="badge badge--cancelled">Отменено</span></td>
-            <td></td>
-          </tr>
-        </tbody>
+        <tbody id="bookings-body"></tbody>
       </table>
     </div>
-    <p class="hint mt-1">Архив показывает бронирования за последние 12 месяцев.</p>
+    <p class="hint mt-1">В списке показаны бронирования за последние 12 месяцев.</p>
   </main>
 
   <!-- Окно подтверждения отмены -->
@@ -85,18 +57,17 @@
         <h2>Отмена бронирования</h2>
         <a class="modal__close" href="#" aria-label="Закрыть">×</a>
       </div>
-      <p><strong>Переговорная №1</strong>, 22.12.2026, 10:30 – 11:00</p>
-      <div class="alert alert--info">
-        До начала осталось не менее 2 часов: часы абонемента (или оплата) возвращаются полностью.
-      </div>
-      <div class="alert alert--error">
-        Если до начала меньше 2 часов, возврат не производится.
-      </div>
+      <div id="cancel-message"></div>
+      <div id="cancel-info"></div>
       <div class="modal__foot">
         <a class="btn" href="#">Не отменять</a>
-        <a class="btn btn--primary" href="my-bookings.html">Подтвердить отмену</a>
+        <button class="btn btn--primary" type="button" id="cancel-confirm">Подтвердить отмену</button>
       </div>
     </div>
   </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/my-bookings.js" defer></script>
 </body>
 </html>

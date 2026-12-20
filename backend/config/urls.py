@@ -1,13 +1,9 @@
 """Маршруты проекта."""
 from django.conf import settings
 from django.http import JsonResponse
-from django.urls import path, re_path
+from django.urls import include, path, re_path
+from django.views.generic import RedirectView
 from django.views.static import serve
-
-
-def index(request):
-    """Главная страница: меню со ссылками на все формы."""
-    return serve(request, "index.html", document_root=settings.FRONTEND_DIR)
 
 
 def health(request):
@@ -17,8 +13,14 @@ def health(request):
 
 urlpatterns = [
     path("api/health/", health, name="health"),
-    path("", index, name="index"),
-    # Все остальные адреса отдают файлы из frontend/ (например, /client/login.html, /css/style.css).
-    # Пути в HTML относительные, поэтому страницы и стили находят друг друга без правок.
+    path("api/auth/", include("apps.accounts.urls")),
+    # Корень сайта открывает вход клиента
+    path("", RedirectView.as_view(url="/client/login.html", permanent=False), name="index"),
+    # /admin и /admin/ открывают вход сотрудников
+    path("admin", RedirectView.as_view(url="/admin/login.html", permanent=False)),
+    path("admin/", RedirectView.as_view(url="/admin/login.html", permanent=False)),
+    # Неизвестные адреса API отвечают JSON, а не страницей
+    re_path(r"^api/.*$", lambda request: JsonResponse({"detail": "Адрес API не найден"}, status=404)),
+    # Остальные адреса отдают файлы из frontend/
     re_path(r"^(?P<path>.+)$", serve, {"document_root": settings.FRONTEND_DIR}),
 ]

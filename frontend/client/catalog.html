@@ -14,14 +14,15 @@
         <a class="nav__link nav__link--active" href="catalog.html">Каталог</a>
         <a class="nav__link" href="my-bookings.html">Мои бронирования</a>
       </nav>
-      <div class="header__user"><span>Иван Иванов</span><a href="login.html">Выйти</a></div>
+      <div class="header__user"><span data-user-name></span><a href="#" data-logout>Выйти</a></div>
     </div>
   </header>
 
   <main class="container page">
     <h1>Каталог пространств</h1>
+    <div id="message"></div>
 
-    <form class="filters filters--client" action="catalog.html" method="get">
+    <form class="filters filters--client" id="filters">
       <div class="field">
         <label class="label" for="type">Тип пространства</label>
         <select class="select" id="type" name="type">
@@ -33,60 +34,24 @@
       </div>
       <div class="field">
         <label class="label" for="date">Дата</label>
-        <input class="input" type="date" id="date" name="date" value="2026-12-22">
+        <input class="input" type="date" id="date" name="date">
       </div>
       <div class="field">
         <label class="label" for="from">С</label>
-        <input class="input" type="time" id="from" name="from" step="1800" min="08:00" max="22:00" value="10:00">
+        <input class="input" type="time" id="from" name="from" step="1800">
       </div>
       <div class="field">
         <label class="label" for="to">До</label>
-        <input class="input" type="time" id="to" name="to" step="1800" min="08:00" max="22:00" value="12:00">
+        <input class="input" type="time" id="to" name="to" step="1800">
       </div>
       <button class="btn btn--primary" type="submit">Найти</button>
     </form>
 
-    <div class="card-list">
-      <article class="card space-card">
-        <div class="space-card__photo">Фото</div>
-        <div>
-          <h2 class="space-card__name">Переговорная №1</h2>
-          <p class="space-card__meta">Вместимость: 6 чел. · Оборудование: проектор, доска</p>
-          <p class="space-card__price">500 ₽ / час</p>
-        </div>
-        <a class="btn" href="booking.html">Свободно</a>
-      </article>
-
-      <article class="card space-card">
-        <div class="space-card__photo">Фото</div>
-        <div>
-          <h2 class="space-card__name">Переговорная №2</h2>
-          <p class="space-card__meta">Вместимость: 4 чел. · Оборудование: доска, конференц-связь</p>
-          <p class="space-card__price">400 ₽ / час</p>
-        </div>
-        <a class="btn" href="booking.html">Свободно</a>
-      </article>
-
-      <article class="card space-card space-card--busy">
-        <div class="space-card__photo">Фото</div>
-        <div>
-          <h2 class="space-card__name">Переговорная №3</h2>
-          <p class="space-card__meta">Вместимость: 8 чел. · Оборудование: проектор, экран</p>
-          <p class="space-card__price">700 ₽ / час</p>
-        </div>
-        <span class="badge badge--busy">Занято</span>
-      </article>
-
-      <article class="card space-card">
-        <div class="space-card__photo">Фото</div>
-        <div>
-          <h2 class="space-card__name">Рабочее место №12</h2>
-          <p class="space-card__meta">Вместимость: 1 чел. · Оборудование: монитор, Wi-Fi</p>
-          <p class="space-card__price">150 ₽ / час</p>
-        </div>
-        <a class="btn" href="booking.html">Свободно</a>
-      </article>
-    </div>
+    <div class="card-list" id="space-list"></div>
   </main>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/catalog.js" defer></script>
 </body>
 </html>

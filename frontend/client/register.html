@@ -10,18 +10,19 @@
   <main class="page page--center">
     <section class="card card--auth">
       <h1>Регистрация</h1>
-      <form action="login.html" method="get">
+      <div id="message"></div>
+      <form id="register-form" method="post">
         <div class="field">
           <label class="label" for="fio">ФИО</label>
-          <input class="input" type="text" id="fio" name="fio" placeholder="Иванов Иван Иванович" required autocomplete="name">
+          <input class="input" type="text" id="fio" name="fio" placeholder="Фамилия Имя Отчество" required autocomplete="name">
         </div>
         <div class="field">
           <label class="label" for="email">Email</label>
-          <input class="input" type="email" id="email" name="email" placeholder="ivanov@example.com" required autocomplete="email">
+          <input class="input" type="email" id="email" name="email" placeholder="Введите email" required autocomplete="email">
         </div>
         <div class="field">
           <label class="label" for="phone">Телефон</label>
-          <input class="input" type="tel" id="phone" name="phone" placeholder="+7 900 000-00-00" required autocomplete="tel">
+          <input class="input" type="tel" id="phone" name="phone" placeholder="Введите номер телефона" required autocomplete="tel">
         </div>
         <div class="field">
           <label class="label" for="password">Пароль</label>
@@ -38,5 +39,8 @@
       <p class="form-links"><a href="login.html">Уже есть аккаунт? Войти</a></p>
     </section>
   </main>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/register.js" defer></script>
 </body>
 </html>

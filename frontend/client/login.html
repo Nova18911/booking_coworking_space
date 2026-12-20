@@ -10,7 +10,8 @@
   <main class="page page--center">
     <section class="card card--auth">
       <h1>Вход</h1>
-      <form action="catalog.html" method="get">
+      <div id="message"></div>
+      <form id="login-form" method="post" data-audience="client" data-redirect="catalog.html">
         <div class="field">
           <label class="label" for="email">Email</label>
           <input class="input" type="email" id="email" name="email" placeholder="Введите ваш email" required autocomplete="username">
@@ -22,10 +23,13 @@
         <button class="btn btn--primary btn--block" type="submit">Вход</button>
       </form>
       <p class="form-links">
-        <a href="#">Забыли пароль?</a><br>
+        <a href="#" id="forgot">Забыли пароль?</a><br>
         <a href="register.html">Зарегистрироваться</a>
       </p>
     </section>
   </main>
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/login.js" defer></script>
 </body>
 </html>

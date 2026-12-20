@@ -13,13 +13,15 @@
       <nav class="nav">
         <a class="nav__link" href="bookings.html">Бронирования</a>
         <a class="nav__link nav__link--active" href="spaces.html">Пространства и тарифы</a>
+        <a class="nav__link" href="../manager/analytics.html" data-role="управляющий" hidden>Аналитика</a>
       </nav>
-      <div class="header__user"><span>Администратор</span><a href="login.html">Выйти</a></div>
+      <div class="header__user"><span data-user-name></span><a href="#" data-logout>Выйти</a></div>
     </div>
   </header>
 
   <main class="container container--wide page">
     <h1>Пространства и тарифы</h1>
+    <div id="message"></div>
     <div class="tabs-sub">
       <div class="seg">
         <a class="seg__item seg__item--active" href="#spaces">Пространства</a>
@@ -31,30 +33,14 @@
     <section id="spaces">
       <div class="row row--between" style="margin-bottom: 12px;">
         <h2 class="mb-0">Пространства</h2>
-        <a class="btn btn--primary" href="#space-form">+ Добавить пространство</a>
+        <a class="btn btn--primary" href="#space-form" id="btn-add-space">+ Добавить пространство</a>
       </div>
       <div class="table-wrap">
         <table class="table">
           <thead>
             <tr><th>Название</th><th>Тип</th><th>Вместимость</th><th>Статус</th><th>Действия</th></tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>Переговорная А</td><td>Переговорная</td><td>6</td>
-              <td><span class="badge badge--confirmed">Активно</span></td>
-              <td class="table__actions"><a class="btn btn--sm" href="#space-form">Изменить</a><a class="btn btn--sm" href="#">Деактивировать</a></td>
-            </tr>
-            <tr>
-              <td>Переговорная Б</td><td>Переговорная</td><td>4</td>
-              <td><span class="badge badge--confirmed">Активно</span></td>
-              <td class="table__actions"><a class="btn btn--sm" href="#space-form">Изменить</a><a class="btn btn--sm" href="#">Деактивировать</a></td>
-            </tr>
-            <tr>
-              <td>Кабинет №3</td><td>Кабинет</td><td>3</td>
-              <td><span class="badge badge--busy">Неактивно</span></td>
-              <td class="table__actions"><a class="btn btn--sm" href="#space-form">Изменить</a><a class="btn btn--sm" href="#">Активировать</a></td>
-            </tr>
-          </tbody>
+          <tbody id="spaces-body"></tbody>
         </table>
       </div>
       <p class="hint mt-1">Пространство с подтверждёнными бронями на будущие даты деактивировать нельзя: сначала перенесите или отмените брони.</p>
@@ -62,15 +48,12 @@
 
     <!-- Тарифы и услуги -->
     <section id="tariffs" class="mt-3">
-      <h2>Тарифы</h2>
-      <form action="spaces.html" method="get">
+      <form id="prices-form" method="post">
+        <h2>Тарифы</h2>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>Название</th><th>Тип</th><th>Цена, ₽</th><th>Единица</th></tr></thead>
-            <tbody>
-              <tr><td>Разовый (почасовой)</td><td>Разовый</td><td><input class="input input--sm" type="number" name="t1" value="150" min="0"></td><td>час</td></tr>
-              <tr><td>Абонемент 20 часов</td><td>Абонемент</td><td><input class="input input--sm" type="number" name="t2" value="2500" min="0"></td><td>пакет</td></tr>
-            </tbody>
+            <tbody id="tariffs-body"></tbody>
           </table>
         </div>
 
@@ -78,10 +61,7 @@
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th>Услуга</th><th>Цена, ₽</th><th>Единица</th></tr></thead>
-            <tbody>
-              <tr><td>Проектор</td><td><input class="input input--sm" type="number" name="s1" value="300" min="0"></td><td>бронь</td></tr>
-              <tr><td>Кейтеринг</td><td><input class="input input--sm" type="number" name="s2" value="500" min="0"></td><td>бронь</td></tr>
-            </tbody>
+            <tbody id="services-body"></tbody>
           </table>
         </div>
         <button class="btn btn--primary mt-2" type="submit">Сохранить цены</button>
@@ -91,11 +71,13 @@
 
   <!-- Окно добавления / редактирования пространства -->
   <div class="modal" id="space-form">
-    <form class="modal__box" action="spaces.html" method="get" enctype="multipart/form-data">
+    <form class="modal__box" id="space-edit" method="post" enctype="multipart/form-data">
       <div class="modal__head">
-        <h2>Пространство</h2>
+        <h2 id="space-modal-title">Пространство</h2>
         <a class="modal__close" href="#" aria-label="Закрыть">×</a>
       </div>
+      <div id="space-message"></div>
+      <input type="hidden" name="id">
       <div class="field">
         <label class="label" for="sp-name">Название</label>
         <input class="input" type="text" id="sp-name" name="name" required>
@@ -116,7 +98,7 @@
       </div>
       <div class="field">
         <label class="label" for="sp-eq">Оборудование</label>
-        <textarea class="textarea" id="sp-eq" name="equipment" placeholder="Проектор, доска, Wi-Fi"></textarea>
+        <textarea class="textarea" id="sp-eq" name="equipment" placeholder="Например: проектор, доска, Wi-Fi"></textarea>
       </div>
       <div class="field">
         <label class="label" for="sp-photo">Фото</label>
@@ -128,5 +110,9 @@
       </div>
     </form>
   </div>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/admin-spaces.js" defer></script>
 </body>
 </html>

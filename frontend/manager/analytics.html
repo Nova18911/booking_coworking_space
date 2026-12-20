@@ -15,90 +15,81 @@
         <a class="nav__link" href="../admin/spaces.html">Пространства и тарифы</a>
         <a class="nav__link nav__link--active" href="analytics.html">Аналитика</a>
       </nav>
-      <div class="header__user"><span>Управляющий</span><a href="../admin/login.html">Выйти</a></div>
+      <div class="header__user"><span data-user-name></span><a href="#" data-logout>Выйти</a></div>
     </div>
   </header>
 
   <main class="container container--wide page">
     <h1>Аналитика</h1>
+    <div id="message"></div>
 
-    <form class="filters" action="analytics.html" method="get">
+    <form class="filters" id="report-form">
       <div class="field">
         <span class="label">Тип отчёта</span>
         <div class="seg">
-          <a class="seg__item seg__item--active" href="#">Загрузка</a>
-          <a class="seg__item" href="#">Выручка</a>
+          <a class="seg__item seg__item--active" href="#" data-type="load">Загрузка</a>
+          <a class="seg__item" href="#" data-type="revenue">Выручка</a>
         </div>
       </div>
       <div class="field">
         <label class="label" for="period">Период</label>
         <select class="select" id="period" name="period">
-          <option>День</option>
-          <option>Неделя</option>
-          <option selected>Месяц</option>
-          <option>Произвольный диапазон</option>
+          <option value="day">День</option>
+          <option value="week">Неделя</option>
+          <option value="month" selected>Месяц</option>
+          <option value="custom">Произвольный диапазон</option>
         </select>
       </div>
       <div class="field">
         <label class="label" for="d-from">С</label>
-        <input class="input" type="date" id="d-from" name="from" value="2026-12-01">
+        <input class="input" type="date" id="d-from" name="from">
       </div>
       <div class="field">
         <label class="label" for="d-to">По</label>
-        <input class="input" type="date" id="d-to" name="to" value="2026-12-31">
+        <input class="input" type="date" id="d-to" name="to">
       </div>
       <div class="field">
         <label class="label" for="slice">Срез</label>
         <select class="select" id="slice" name="slice">
-          <option>По типу пространства</option>
-          <option>По тарифу</option>
-          <option>По дню недели / часу</option>
+          <option value="space_type">По типу пространства</option>
+          <option value="tariff">По тарифу</option>
+          <option value="weekday_hour">По дню недели / часу</option>
         </select>
       </div>
       <button class="btn btn--primary" type="submit">Сформировать</button>
     </form>
 
     <section class="grid-3" style="margin-bottom: 24px;">
-      <div class="kpi"><div class="kpi__value">64 %</div><div class="kpi__label">Средняя загрузка</div></div>
-      <div class="kpi"><div class="kpi__value">184 500 ₽</div><div class="kpi__label">Выручка за период</div></div>
-      <div class="kpi"><div class="kpi__value">3</div><div class="kpi__label">Клиентов с задолженностью</div></div>
+      <div class="kpi"><div class="kpi__value" id="kpi-load">—</div><div class="kpi__label">Средняя загрузка</div></div>
+      <div class="kpi"><div class="kpi__value" id="kpi-revenue">—</div><div class="kpi__label">Выручка за период</div></div>
+      <div class="kpi"><div class="kpi__value" id="kpi-debtors">—</div><div class="kpi__label">Клиентов с задолженностью</div></div>
     </section>
 
     <section class="card">
-      <h2 class="card__title">Загрузка по дням недели, %</h2>
-      <div class="chart" role="img" aria-label="Столбчатая диаграмма загрузки по дням недели">
-        <div class="chart__col"><span>52</span><div class="chart__bar" style="height: 52%;"></div></div>
-        <div class="chart__col"><span>68</span><div class="chart__bar" style="height: 68%;"></div></div>
-        <div class="chart__col"><span>81</span><div class="chart__bar chart__bar--peak" style="height: 81%;"></div></div>
-        <div class="chart__col"><span>77</span><div class="chart__bar chart__bar--peak" style="height: 77%;"></div></div>
-        <div class="chart__col"><span>60</span><div class="chart__bar" style="height: 60%;"></div></div>
-        <div class="chart__col"><span>35</span><div class="chart__bar" style="height: 35%;"></div></div>
-        <div class="chart__col"><span>20</span><div class="chart__bar" style="height: 20%;"></div></div>
-      </div>
-      <div class="chart__labels">
-        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
-      </div>
-      <p class="hint mt-1">Штриховкой выделены пиковые дни.</p>
+      <h2 class="card__title" id="chart-title">График</h2>
+      <div class="chart" id="chart" role="img" aria-label="Столбчатая диаграмма"></div>
+      <div class="chart__labels" id="chart-labels"></div>
+      <p class="hint mt-1">Зелёным выделены два пиковых значения.</p>
     </section>
 
     <section class="mt-2">
-      <h2>Загрузка по типам пространств</h2>
+      <h2>Детализация</h2>
       <div class="table-wrap">
         <table class="table">
-          <thead><tr><th>Тип</th><th>Часов занято</th><th>Загрузка</th><th>Выручка</th></tr></thead>
-          <tbody>
-            <tr><td>Переговорные</td><td>420</td><td><div class="progress"><div class="progress__fill" style="width: 72%;"></div></div></td><td>126 000 ₽</td></tr>
-            <tr><td>Кабинеты</td><td>180</td><td><div class="progress"><div class="progress__fill" style="width: 58%;"></div></div></td><td>38 500 ₽</td></tr>
-            <tr><td>Рабочие места</td><td>310</td><td><div class="progress"><div class="progress__fill" style="width: 49%;"></div></div></td><td>20 000 ₽</td></tr>
-          </tbody>
+          <thead><tr><th>Срез</th><th>Часов занято</th><th>Загрузка</th><th>Выручка</th></tr></thead>
+          <tbody id="rows-body"></tbody>
         </table>
       </div>
     </section>
 
     <div class="row mt-2">
-      <a class="btn" href="#">Выгрузить в PDF</a>
-      <a class="btn" href="#">Выгрузить в Excel</a>
+      <button class="btn" type="button" data-export="pdf">Выгрузить в PDF</button>
+      <button class="btn" type="button" data-export="xlsx">Выгрузить в Excel</button>
     </div>
   </main>
+
+  <script src="../js/api.js" defer></script>
+  <script src="../js/common.js" defer></script>
+  <script src="../js/pages/analytics.js" defer></script>
 </body>
 </html>
