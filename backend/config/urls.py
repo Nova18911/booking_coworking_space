@@ -14,6 +14,7 @@ def health(request):
 urlpatterns = [
     path("api/health/", health, name="health"),
     path("api/auth/", include("apps.accounts.urls")),
+    path("api/", include("apps.catalog.urls")),
     # Корень сайта открывает вход клиента
     path("", RedirectView.as_view(url="/client/login.html", permanent=False), name="index"),
     # /admin и /admin/ открывают вход сотрудников
@@ -22,5 +23,6 @@ urlpatterns = [
     # Неизвестные адреса API отвечают JSON, а не страницей
     re_path(r"^api/.*$", lambda request: JsonResponse({"detail": "Адрес API не найден"}, status=404)),
     # Остальные адреса отдают файлы из frontend/
+    re_path(r"^media/(?P<path>.+)$", serve, {"document_root": settings.MEDIA_ROOT}),
     re_path(r"^(?P<path>.+)$", serve, {"document_root": settings.FRONTEND_DIR}),
 ]

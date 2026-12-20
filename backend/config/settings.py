@@ -19,6 +19,7 @@ ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").sp
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "apps.accounts",
+    "apps.catalog"
     # Позже добавятся: "apps.catalog", "apps.bookings", ...
 ]
 
@@ -37,6 +38,9 @@ USE_I18N = True
 USE_TZ = True
 
 STATIC_URL = "/static/"
+# Загружаемые файлы (фото пространств)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Токены входа (JWT)
