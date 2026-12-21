@@ -15,6 +15,7 @@ urlpatterns = [
     path("api/health/", health, name="health"),
     path("api/auth/", include("apps.accounts.urls")),
     path("api/", include("apps.catalog.urls")),
+    path("api/", include("apps.bookings.urls")),
     # Корень сайта открывает вход клиента
     path("", RedirectView.as_view(url="/client/login.html", permanent=False), name="index"),
     # /admin и /admin/ открывают вход сотрудников

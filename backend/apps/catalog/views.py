@@ -271,6 +271,31 @@ def spaces_catalog(request):
     return JsonResponse(rows, safe=False)
 
 
+@require_roles()
+@require_http_methods(["GET"])
+def space_public(request, space_id: int):
+    """Одно активное пространство для страницы бронирования."""
+    with connection.cursor() as cur:
+        cur.execute(
+            "SELECT s.id, s.name, st.name AS type, s.capacity, s.equipment, s.photo, "
+            "(SELECT min(price_per_hour) FROM tariffs WHERE tariff_type = 'разовый' AND is_active) "
+            "AS price_per_hour FROM spaces s JOIN space_types st ON st.id = s.type_id "
+            "WHERE s.id = %s AND s.is_active", [space_id])
+        rows = _rows(cur)
+    if not rows:
+        return _error("Пространство не найдено", 404)
+    if rows[0]["price_per_hour"] is not None:
+        rows[0]["price_per_hour"] = float(rows[0]["price_per_hour"])
+    return JsonResponse(rows[0])
+
+
+@require_roles()
+@require_http_methods(["GET"])
+def services_public(request):
+    """Активные дополнительные услуги для формы бронирования."""
+    return _price_list("SELECT id, name, price FROM extra_services WHERE is_active ORDER BY name", "price")
+
+
 # --- администратор: тарифы и услуги ----------------------------------------
 def _price(value) -> Decimal:
     try:

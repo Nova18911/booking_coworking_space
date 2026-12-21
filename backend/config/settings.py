@@ -19,7 +19,8 @@ ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").sp
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "apps.accounts",
-    "apps.catalog"
+    "apps.catalog",
+    "apps.bookings",
     # Позже добавятся: "apps.catalog", "apps.bookings", ...
 ]
 

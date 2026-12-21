@@ -5,6 +5,8 @@ from . import views
 urlpatterns = [
     # каталог (клиент и сотрудники)
     path("spaces", views.spaces_catalog, name="spaces"),
+path("spaces/<int:space_id>", views.space_public, name="space"),
+    path("services", views.services_public, name="services"),
     # администрирование
     path("admin/spaces", views.admin_spaces, name="admin-spaces"),
     path("admin/spaces/<int:space_id>", views.admin_space_detail, name="admin-space"),
